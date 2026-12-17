@@ -51,6 +51,16 @@ gnina-egfr-docking-tutorial/
 4. **Docking & CNN Scoring:** Run GNINA with `--autobox_ligand`, `--autobox_add 4`, `--exhaustiveness 16`, and `--num_modes 9`.
 5. **Analysis & Visualization:** Parse `osimertinib_docked.sdf` into `docking_scores.csv`, plot `CNNscore` vs. `CNNaffinity`, and inspect the top pose overlaid with Erlotinib in 3D using `py3Dmol`.
 
+6. ## Adapting This Workflow for Any Protein or Ligand
+
+This tutorial is fully reproducible for **any protein–ligand system of your interest**. To run it on your own target and compound, update only three inputs in the notebook:
+
+1. **Receptor PDB ID (Step 2):** Replace `4HJO` with your target PDB ID from RCSB (or upload your own `.pdb` file).
+2. **Reference Ligand ID (Step 3):** Replace `"AQ4"` with the 3-letter `HETATM` residue name of your structure's co-crystallized ligand. *(If your structure has no bound ligand, replace `--autobox_ligand` in Step 5 with `--center_x`, `--center_y`, `--center_z`, and `--size_x/y/z`.)*
+3. **Ligand SMILES (Step 4):** Replace the Osimertinib SMILES string with the canonical SMILES of your ligand (or load your own `.sdf` file directly).
+
+> **Note:** For targets with multiple chains, essential metal ions/cofactors, or missing residues near the active site, perform standard receptor cleaning (e.g., chain selection and protonation) before docking.
+
 ---
 
 ## How to Interpret GNINA Scores
